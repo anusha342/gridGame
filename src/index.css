@@ -1,0 +1,79 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #04040c;
+  font-family: 'Courier New', Courier, monospace;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+/* ── Tile animations ─────────────────────────────── */
+@keyframes blink-red {
+  0%, 100% { background: #ff0055; }
+  50%       { background: #ffffff; box-shadow: 0 0 20px #ffffff; }
+}
+
+@keyframes pulse-blue {
+  0%, 100% { box-shadow: 0 0 8px rgba(0,212,255,0.6); }
+  50%       { box-shadow: 0 0 24px rgba(0,212,255,1.0), inset 0 0 12px rgba(0,212,255,0.5); }
+}
+
+@keyframes throb-red {
+  0%, 100% { transform: scale(1.0); box-shadow: 0 0 8px rgba(255,0,85,0.6); }
+  50%       { transform: scale(1.06); box-shadow: 0 0 24px rgba(255,0,85,1.0); }
+}
+
+/* ── Screen shake ────────────────────────────────── */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-6px); }
+  40%       { transform: translateX(6px); }
+  60%       { transform: translateX(-4px); }
+  80%       { transform: translateX(4px); }
+}
+
+.grid-shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+/* ── Glitch text (lose screen title) ─────────────── */
+@keyframes glitch {
+  0%, 90%, 100% { transform: translateX(0); clip-path: none; }
+  92%           { transform: translateX(-4px); }
+  94%           { transform: translateX(4px); }
+  96%           { transform: translateX(-3px); }
+  98%           { transform: translateX(3px); }
+}
+
+/* ── Timer bar shake ─────────────────────────────── */
+@keyframes timerShake {
+  0%, 100% { transform: translateX(0); }
+  25%       { transform: translateX(-3px); }
+  75%       { transform: translateX(3px); }
+}
+
+/* ── Star twinkle ────────────────────────────────── */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50%       { opacity: 0.9; transform: scale(1.4); }
+}
+
+/* ── Scrollbar styling ───────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.03);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.15);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,0.3);
+}
